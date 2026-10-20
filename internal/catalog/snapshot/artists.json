@@ -1,0 +1,90 @@
+[
+  {
+    "id": 1,
+    "image": "",
+    "name": "Queen",
+    "members": ["Freddie Mercury", "Brian May", "John Deacon", "Roger Taylor"],
+    "creationDate": 1970,
+    "firstAlbum": "15-10-1973",
+    "locations": "",
+    "concertDates": "",
+    "relation": ""
+  },
+  {
+    "id": 2,
+    "image": "",
+    "name": "The Beatles",
+    "members": ["John Lennon", "Paul McCartney", "George Harrison", "Ringo Starr"],
+    "creationDate": 1960,
+    "firstAlbum": "22-03-1963",
+    "locations": "",
+    "concertDates": "",
+    "relation": ""
+  },
+  {
+    "id": 3,
+    "image": "",
+    "name": "Nirvana",
+    "members": ["Kurt Cobain", "Krist Novoselic", "Dave Grohl"],
+    "creationDate": 1987,
+    "firstAlbum": "15-06-1989",
+    "locations": "",
+    "concertDates": "",
+    "relation": ""
+  },
+  {
+    "id": 4,
+    "image": "",
+    "name": "Radiohead",
+    "members": ["Thom Yorke", "Jonny Greenwood", "Colin Greenwood", "Ed O'Brien", "Philip Selway"],
+    "creationDate": 1985,
+    "firstAlbum": "22-02-1993",
+    "locations": "",
+    "concertDates": "",
+    "relation": ""
+  },
+  {
+    "id": 5,
+    "image": "",
+    "name": "Metallica",
+    "members": ["James Hetfield", "Lars Ulrich", "Kirk Hammett", "Robert Trujillo"],
+    "creationDate": 1981,
+    "firstAlbum": "25-07-1983",
+    "locations": "",
+    "concertDates": "",
+    "relation": ""
+  },
+  {
+    "id": 6,
+    "image": "",
+    "name": "Linkin Park",
+    "members": ["Chester Bennington", "Mike Shinoda", "Brad Delson", "Dave Farrell", "Joe Hahn", "Rob Bourdon"],
+    "creationDate": 1996,
+    "firstAlbum": "24-10-2000",
+    "locations": "",
+    "concertDates": "",
+    "relation": ""
+  },
+  {
+    "id": 7,
+    "image": "",
+    "name": "Pink Floyd",
+    "members": ["Syd Barrett", "Roger Waters", "David Gilmour", "Nick Mason", "Richard Wright"],
+    "creationDate": 1965,
+    "firstAlbum": "04-08-1967",
+    "locations": "",
+    "concertDates": "",
+    "relation": ""
+  },
+  {
+    "id": 8,
+    "image": "",
+    "name": "The Rolling Stones",
+    "members": ["Mick Jagger", "Keith Richards", "Charlie Watts", "Ronnie Wood"],
+    "creationDate": 1962,
+    "firstAlbum": "17-04-1964",
+    "locations": "",
+    "concertDates": "",
+    "relation": ""
+  }
+]
