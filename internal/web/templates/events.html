@@ -1,0 +1,34 @@
+{{define "content"}}
+  <h1>Events</h1>
+
+  {{template "sourceBanner" .Page}}
+
+  <p class="muted">
+    Every client-triggered action received by the server is recorded here.
+    Trigger one yourself: search above, open an artist, or press
+    <a href="/random">Random</a>. Machine-readable: <a href="/api/events">/api/events</a>.
+  </p>
+
+  {{if .Events}}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Time (UTC)</th><th>Kind</th><th>Detail</th><th>Path</th></tr>
+        </thead>
+        <tbody>
+          {{range .Events}}
+            <tr>
+              <td>{{.Seq}}</td>
+              <td>{{fmtTime .Time}}</td>
+              <td class="event-kind">{{.Kind}}</td>
+              <td>{{.Detail}}</td>
+              <td><code>{{.Path}}</code></td>
+            </tr>
+          {{end}}
+        </tbody>
+      </table>
+    </div>
+  {{else}}
+    <p class="empty">No events recorded yet.</p>
+  {{end}}
+{{end}}

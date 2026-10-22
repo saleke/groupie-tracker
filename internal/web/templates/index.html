@@ -1,0 +1,53 @@
+{{define "content"}}
+  <h1>Artists</h1>
+
+  {{template "sourceBanner" .Page}}
+
+  <form id="search-form" class="search-form" method="GET" action="/search" role="search">
+    <input type="search" id="q" name="q" value="{{.Query}}"
+           placeholder="Search artists, members, locations, dates…"
+           aria-label="Search artists" autocomplete="off">
+    <button type="submit">Search</button>
+    <a class="btn btn-secondary" href="/random" title="Pick a random artist">Random artist</a>
+  </form>
+  <p id="live-status" class="muted" aria-live="polite"></p>
+
+  {{/* Live results rendered by app.js (progressive enhancement). */}}
+  <div id="live-results" hidden></div>
+
+  {{/* Server-rendered results (also the no-JavaScript experience). */}}
+  <div id="artists">
+    {{if .Artists}}
+      <div class="grid">
+        {{range .Artists}}
+          <article class="card">
+            <a href="{{artistURL .ID}}" aria-label="View {{.Name}}">
+              {{if .Image}}
+                <img class="card-img" src="{{.Image}}" alt="Artist image for {{.Name}}" loading="lazy">
+              {{else}}
+                <img class="card-img" src="/static/placeholder.svg" alt="No image for {{.Name}}">
+              {{end}}
+            </a>
+            <div class="card-body">
+              <h2 class="card-title"><a href="{{artistURL .ID}}">{{.Name}}</a></h2>
+              <div class="card-meta">
+                {{if .CreationDate}}Since {{.CreationDate}}{{end}}
+                {{if .FirstAlbum}}· First album {{.FirstAlbum}}{{end}}
+              </div>
+              {{if .Members}}
+                <div class="card-members">{{join .Members ", "}}</div>
+              {{end}}
+              <div class="card-meta">
+                {{len .ConcertLocations}} concert location{{if ne (len .ConcertLocations) 1}}s{{end}} ·
+                {{len .ConcertDates}} concert date{{if ne (len .ConcertDates) 1}}s{{end}}
+              </div>
+            </div>
+          </article>
+        {{end}}
+      </div>
+    {{else}}
+      <p class="empty">No artists to display. The data source may be unavailable; please try again later.</p>
+    {{end}}
+  </div>
+{{end}}
+

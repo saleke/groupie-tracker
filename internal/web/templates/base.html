@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{with .Page.Title}}{{.}} · {{end}}Groupie Tracker</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="icon" href="/static/placeholder.svg">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="/">Groupie<span class="dot">·</span>Tracker</a>
+      <nav aria-label="Main">
+        <a href="/">Artists</a>
+        <a href="/search">Search</a>
+        <a href="/events">Events</a>
+        <a href="/random">Random</a>
+        <a href="/api/artists">JSON</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {{template "content" .}}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      Groupie Tracker · built in Go ·
+      data source:
+      {{if .Page.Source}}{{.Page.Source}}{{else}}unknown{{end}}
+    </div>
+  </footer>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

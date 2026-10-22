@@ -1,0 +1,78 @@
+{{define "content"}}
+  {{$a := .Artist}}
+  <p><a href="/">← All artists</a></p>
+
+  <div class="artist-header">
+    {{if $a.Image}}
+      <img src="{{$a.Image}}" alt="Artist image for {{$a.Name}}">
+    {{else}}
+      <img src="/static/placeholder.svg" alt="No image for {{$a.Name}}">
+    {{end}}
+    <div>
+      <h1>{{$a.Name}}</h1>
+      <dl class="kv">
+        <dt>Creation date</dt><dd>{{if $a.CreationDate}}{{$a.CreationDate}}{{else}}Unknown{{end}}</dd>
+        <dt>First album</dt><dd>{{if $a.FirstAlbum}}{{$a.FirstAlbum}}{{else}}Unknown{{end}}</dd>
+        <dt>Members</dt>
+        <dd>
+          {{if $a.Members}}
+            <ul class="pill-list">{{range $a.Members}}<li>{{.}}</li>{{end}}</ul>
+          {{else}}Unknown{{end}}
+        </dd>
+      </dl>
+    </div>
+  </div>
+
+  {{template "sourceBanner" .Page}}
+
+  <section>
+    <h2>Concert locations</h2>
+    {{if $a.ConcertLocations}}
+      <ul class="pill-list">
+        {{range $a.ConcertLocations}}<li title="{{.}}">{{prettyLocation .}}</li>{{end}}
+      </ul>
+    {{else}}
+      <p class="empty">No concert locations available.</p>
+    {{end}}
+  </section>
+
+  <section>
+    <h2>Concert dates</h2>
+    {{if $a.ConcertDates}}
+      <ul class="pill-list">
+        {{range $a.ConcertDates}}<li><time datetime="{{.}}">{{.}}</time></li>{{end}}
+      </ul>
+    {{else}}
+      <p class="empty">No concert dates available.</p>
+    {{end}}
+  </section>
+
+  <section>
+    <h2>Dates by location</h2>
+    {{if $a.DatesLocations}}
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Location</th><th>Dates</th></tr></thead>
+          <tbody>
+            {{range $loc, $dates := $a.DatesLocations}}
+              <tr>
+                <td title="{{$loc}}">{{prettyLocation $loc}}</td>
+                <td>
+                  {{if $dates}}
+                    <ul class="pill-list">{{range $dates}}<li><time datetime="{{.}}">{{.}}</time></li>{{end}}</ul>
+                  {{else}}<span class="empty">No dates</span>{{end}}
+                </td>
+              </tr>
+            {{end}}
+          </tbody>
+        </table>
+      </div>
+    {{else}}
+      <p class="empty">No location/date relation available.</p>
+    {{end}}
+  </section>
+
+  <p class="muted">
+    Machine-readable: <a href="/api/artists/{{$a.ID}}">/api/artists/{{$a.ID}}</a>
+  </p>
+{{end}}

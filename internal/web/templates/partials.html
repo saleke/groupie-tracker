@@ -1,0 +1,17 @@
+{{define "sourceBanner"}}
+  <div class="banner banner-source-{{.Source}}" role="status">
+    <span class="pill">
+      {{if eq (print .Source) "live"}}● Live data from upstream API{{end}}
+      {{if eq (print .Source) "cache"}}● Cached data (upstream temporarily unavailable){{end}}
+      {{if eq (print .Source) "snapshot"}}● Offline sample data (upstream API unreachable){{end}}
+      {{if eq (print .Source) "empty"}}● No data available{{end}}
+      {{if not .Source}}● Data source unknown{{end}}
+    </span>
+    {{if .FetchedAt}}<span class="muted"> · updated {{.FetchedAt}}</span>{{end}}
+    {{if .Warnings}}
+      <ul>
+        {{range .Warnings}}<li>{{.}}</li>{{end}}
+      </ul>
+    {{end}}
+  </div>
+{{end}}

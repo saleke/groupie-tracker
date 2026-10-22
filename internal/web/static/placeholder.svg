@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-label="No image available">
+  <rect width="240" height="240" fill="#1e222b"/>
+  <circle cx="120" cy="96" r="42" fill="#2a2f3a"/>
+  <rect x="56" y="150" width="128" height="58" rx="29" fill="#2a2f3a"/>
+  <text x="120" y="222" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" fill="#9aa3b2">no image</text>
+</svg>

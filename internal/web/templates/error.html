@@ -1,0 +1,9 @@
+{{define "content"}}
+  <div class="error-page">
+    <div class="code">{{.Status}}</div>
+    <h1>{{.Title}}</h1>
+    <p class="muted">{{.Message}}</p>
+    {{if .Path}}<p class="muted"><code>{{.Path}}</code></p>{{end}}
+    <p><a class="btn" href="/">← Back to artists</a></p>
+  </div>
+{{end}}

@@ -1,0 +1,48 @@
+{{define "content"}}
+  <h1>Search</h1>
+
+  {{template "sourceBanner" .Page}}
+
+  <form id="search-form" class="search-form" method="GET" action="/search" role="search">
+    <input type="search" id="q" name="q" value="{{.Query}}"
+           placeholder="Search artists, members, locations, dates…"
+           aria-label="Search artists" autocomplete="off" autofocus>
+    <button type="submit">Search</button>
+  </form>
+  <p id="live-status" class="muted" aria-live="polite"></p>
+  <div id="live-results" hidden></div>
+
+  <p class="muted">
+    {{len .Results}} match{{if ne (len .Results) 1}}es{{end}}
+    {{if .Query}}for <strong>{{.Query}}</strong>{{end}}
+    out of {{.Total}} artist{{if ne .Total 1}}s{{end}}.
+  </p>
+
+  {{if .Results}}
+    <div class="grid">
+      {{range .Results}}
+        <article class="card">
+          <a href="{{artistURL .ID}}" aria-label="View {{.Name}}">
+            {{if .Image}}
+              <img class="card-img" src="{{.Image}}" alt="Artist image for {{.Name}}" loading="lazy">
+            {{else}}
+              <img class="card-img" src="/static/placeholder.svg" alt="No image for {{.Name}}">
+            {{end}}
+          </a>
+          <div class="card-body">
+            <h2 class="card-title"><a href="{{artistURL .ID}}">{{.Name}}</a></h2>
+            <div class="card-meta">
+              {{if .CreationDate}}Since {{.CreationDate}}{{end}}
+              {{if .FirstAlbum}}· First album {{.FirstAlbum}}{{end}}
+            </div>
+            {{if .Members}}<div class="card-members">{{join .Members ", "}}</div>{{end}}
+          </div>
+        </article>
+      {{end}}
+    </div>
+  {{else}}
+    <p class="empty">No artists match{{if .Query}} “{{.Query}}”{{end}}. Try a different search.</p>
+  {{end}}
+
+  <p><a href="/">← Back to all artists</a></p>
+{{end}}
